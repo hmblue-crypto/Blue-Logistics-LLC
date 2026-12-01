@@ -1,0 +1,26 @@
+name: Public quote regression QA
+on:
+  pull_request:
+    paths:
+      - 'index.html'
+      - 'contact.html'
+      - 'site.js'
+      - 'quote-enhance.js'
+      - 'tests/public-homepage.cjs'
+      - '.github/workflows/public-homepage-qa.yml'
+permissions:
+  contents: read
+jobs:
+  public-homepage:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --ignore-scripts playwright@1.58.2
+      - run: npx playwright install --with-deps chromium
+      - run: node tests/public-homepage.cjs
