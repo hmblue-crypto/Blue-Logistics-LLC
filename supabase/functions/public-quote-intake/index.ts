@@ -1,6 +1,7 @@
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import webpush from "npm:web-push@3.6.7";
+import { sendIntakeAlerts } from "./intake-alerts.mjs";
 
 const allowedOrigins = new Set(["https://www.shipbluelogistics.com", "https://shipbluelogistics.com"]);
 const allowedFileTypes = new Set(["application/pdf", "image/jpeg", "image/png", "image/webp", "application/msword", "application/vnd.openxmlformats-officedocument.wordprocessingml.document"]);
@@ -125,7 +126,12 @@ Deno.serve(async (req: Request) => {
 
     const smsStatus = await sendCustomerSms({ ...data, sms_opt_in: record.sms_opt_in });
     await admin.from("public_quote_requests").update({ sms_status: smsStatus }).eq("id", data.id);
-    const push = await sendOwnerPush(admin, data);
+    // Existing push and new opt-in channels run independently after a successful save.
+    const [push, intakeAlerts] = await Promise.all([
+      sendOwnerPush(admin, data),
+      sendIntakeAlerts(data, (key: string) => Deno.env.get(key)).catch(() => ({ slack: "failed", email: "failed" })),
+    ]);
+    console.info("website intake notification status", { request_id: data.id, ...intakeAlerts });
     return new Response(JSON.stringify({ ok: true, request_id: data.id, readiness_score: data.readiness_score, urgency: data.urgency, push_sent: push.sent, attachment_count: files.length, sms_status: smsStatus, source_detail: sourceDetail }), { status: 200, headers: cors(origin) });
   } catch (e) {
     console.error("public quote intake failed", e);
