@@ -6,6 +6,9 @@ on:
       - 'contact.html'
       - 'site.js'
       - 'quote-enhance.js'
+      - 'portal.html'
+      - 'portal.css'
+      - 'portal*.js'
       - 'tests/public-homepage.cjs'
       - '.github/workflows/public-homepage-qa.yml'
 permissions:
