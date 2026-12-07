@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Request a pallet freight quote from Blue Logistics. No account or phone call needed.">
+  <meta name="theme-color" content="#102743">
+  <link rel="canonical" href="https://www.shipbluelogistics.com/ltl.html">
+  <title>Request an LTL freight quote | Blue Logistics LLC</title>
+  <link rel="stylesheet" href="ltl-quote.css">
+  <script type="module" src="ltl-quote.mjs"></script>
+</head>
+<body>
+<header class="top"><div class="shell head"><a class="brand" href="index.html"><img src="blue-logistics-logo.png" width="44" height="44" alt=""><span>Blue Logistics <small>LLC</small></span></a><a href="contact.html#quote">Other freight requests</a></div></header>
+<main class="shell layout">
+  <aside class="intro">
+    <p class="kicker">LESS-THAN-TRUCKLOAD</p>
+    <h1>Get your pallet freight quoted.</h1>
+    <p>No account or phone call needed. Tell us what’s moving and a Blue Logistics team member will follow up by email.</p>
+    <dl><dt>Have ready, if you can</dt><dd>Pickup and delivery ZIP codes, total weight, and the dimensions of a fully loaded pallet, including the pallet itself.</dd><dt>Not sure of the freight class?</dt><dd>Leave it blank. We can help work it out.</dd><dt>Need help using this form?</dt><dd><a href="mailto:hmblue@shipbluelogistics.com">hmblue@shipbluelogistics.com</a></dd></dl>
+  </aside>
+  <div class="card">
+    <noscript><p>Online submission requires JavaScript. Please <a href="mailto:hmblue@shipbluelogistics.com">email Blue Logistics</a> to request a quote.</p></noscript>
+    <p role="status" id="preview" class="preview" hidden>Preview only. This page cannot accept live requests at this address.</p>
+    <form id="ltl-request" method="post" aria-describedby="form-intro">
+      <p id="form-intro">Fields marked * are required. Estimates are fine if you tell us what still needs confirming.</p>
+      <fieldset><legend><span>01</span> Pickup &amp; delivery</legend>
+        <div class="grid"><label>Pickup ZIP code *<input name="pickup_zip" inputmode="numeric" autocomplete="off" pattern="[0-9]{5}" maxlength="5" placeholder="27526" required></label><label>Delivery ZIP code *<input name="delivery_zip" inputmode="numeric" autocomplete="off" pattern="[0-9]{5}" maxlength="5" placeholder="30301" required></label></div>
+        <label>Freight ready on <input type="date" name="pickup_date"></label>
+        <div class="grid"><label>Pickup location type<select name="pickup_type"><option value="">Not sure</option><option>Business with dock or forklift</option><option>Business without dock or forklift</option><option>Residence</option><option>Limited access location</option></select></label><label>Delivery location type<select name="delivery_type"><option value="">Not sure</option><option>Business with dock or forklift</option><option>Business without dock or forklift</option><option>Residence</option><option>Limited access location</option></select></label></div>
+      </fieldset>
+      <fieldset><legend><span>02</span> Shipment details</legend>
+        <label>What are you shipping? *<input name="commodity" required maxlength="300" placeholder="e.g. boxed machine parts"></label>
+        <div class="grid"><label>Handling units *<input name="pallet_count" type="number" inputmode="numeric" min="1" max="9999" step="1" required></label><label>Packaging<select name="packaging"><option>Pallets</option><option>Crates</option><option>Boxes</option><option>Other</option></select></label></div>
+        <div class="grid"><label>Total weight (lb) *<input name="weight" type="number" inputmode="decimal" min="1" max="99999" step="any" required></label><label>Freight class (if known)<select name="freight_class"><option value="">Not sure</option><option>50</option><option>55</option><option>60</option><option>65</option><option>70</option><option>77.5</option><option>85</option><option>92.5</option><option>100</option><option>110</option><option>125</option><option>150</option><option>175</option><option>200</option><option>250</option><option>300</option><option>400</option><option>500</option></select></label></div>
+        <div class="dims"><p>Outside dimensions per handling unit (inches). If sizes vary, add the breakdown in Notes.</p>
+        <div class="grid three"><label>Length<input name="length" type="number" inputmode="decimal" min="0.1" max="999" step="any"></label><label>Width<input name="width" type="number" inputmode="decimal" min="0.1" max="999" step="any"></label><label>Height<input name="height" type="number" inputmode="decimal" min="0.1" max="999" step="any"></label></div></div>
+        <div class="grid"><label>Stackable?<select name="stackable"><option value="">Not sure</option><option>Yes</option><option>No</option></select></label><label>Temperature requirements<select name="temperature"><option>Ambient (no temperature control)</option><option>Refrigerated</option><option>Frozen</option><option>Protect from freezing</option><option>Not sure</option></select></label></div>
+        <label id="temperature-detail" hidden>Temperature or range (include °F or °C)<input name="temperature_detail" maxlength="100" placeholder="e.g. keep at −10°F"></label>
+        <label>Hazardous material?<select name="hazmat"><option>Not sure</option><option>No</option><option>Yes, needs review</option></select></label>
+        <p class="check-heading">Services you need (optional)</p>
+        <div class="checks"><label><input type="checkbox" name="accessorial" value="Pickup liftgate"> Pickup liftgate</label><label><input type="checkbox" name="accessorial" value="Delivery liftgate"> Delivery liftgate</label><label><input type="checkbox" name="accessorial" value="Pickup appointment"> Pickup appointment</label><label><input type="checkbox" name="accessorial" value="Delivery appointment"> Delivery appointment</label><label><input type="checkbox" name="accessorial" value="Inside delivery"> Inside delivery</label></div>
+        <label>Notes <small>Include mixed dimensions, deadlines, NMFC item if known, or special handling. Please don’t enter payment information.</small><textarea name="notes" rows="4" maxlength="1600"></textarea></label>
+      </fieldset>
+      <fieldset><legend><span>03</span> How to reach you</legend>
+        <div class="grid"><label>First name *<input name="first_name" autocomplete="given-name" maxlength="120" required></label><label>Last name *<input name="last_name" autocomplete="family-name" maxlength="120" required></label></div>
+        <label>Company<input name="company" autocomplete="organization" maxlength="220"></label>
+        <div class="grid"><label>Work email *<input type="email" name="email" autocomplete="email" maxlength="200" required></label><label>Callback number (optional)<input type="tel" name="phone" autocomplete="tel" maxlength="80"></label></div>
+      </fieldset>
+      <div class="send"><button type="submit" id="ltl-submit" disabled>Send LTL quote request</button><p>Request only. This does not book a truck or confirm a price or pickup.</p></div>
+      <div id="ltl-result" tabindex="-1" role="status" aria-live="polite" aria-atomic="true"></div>
+    </form>
+  </div>
+</main>
+<footer class="shell">Blue Logistics LLC <span>North Carolina • Nationwide freight brokerage</span></footer>
+</body>
+</html>
