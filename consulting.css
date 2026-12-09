@@ -57,3 +57,6 @@ textarea{min-height:105px;resize:vertical}
 .profile p:last-child{color:var(--muted);margin:.45rem 0 0;font-size:.89rem}
 .profile .eyebrow{font-size:.69rem;margin-bottom:.35rem}
 #delivery-help{margin-bottom:.9rem}
+.profile-links{list-style:none;margin:.48rem 0 0;padding:0;display:flex;flex-wrap:wrap;gap:0 14px}
+.profile-links a{display:inline-flex;align-items:center;min-height:44px;font-size:.78rem;font-weight:740}
+@media(max-width:460px){.profile{grid-template-columns:40px minmax(0,1fr);gap:10px}.profile .avatar{width:40px;height:40px;font-size:.83rem}.profile-links{column-gap:10px}}
