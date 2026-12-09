@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Blue Logistics helps shippers understand freight costs, improve carrier performance, and build a more reliable transportation operation.">
+  <meta name="theme-color" content="#102743">
+  <link rel="canonical" href="https://www.shipbluelogistics.com/consulting.html">
+  <title>Logistics Consulting | Blue Logistics LLC</title>
+  <link rel="stylesheet" href="/consulting.css">
+  <script type="module" src="/consulting.mjs"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to main content</a>
+  <header class="header">
+    <div class="shell bar"><a class="brand" href="/"><img src="/blue-logistics-logo.png" width="40" height="40" alt=""><span>Blue Logistics <small>LLC</small></span></a>
+      <nav aria-label="Consulting page links"><a href="#services">Services</a><a class="nav-cta" href="#consulting-intake">Request a consultation</a></nav>
+    </div>
+  </header>
+  <main id="main" class="shell">
+    <section class="intro" aria-labelledby="title">
+      <p class="eyebrow">LOGISTICS CONSULTING</p>
+      <h1 id="title">Know what your freight costs.<br class="wide"> Know what to fix next.</h1>
+      <p class="lead">Get hands-on logistics guidance without hiring a full-time transportation leader. We help shipping teams see where money and time are going, then put the highest-impact fixes into practice.</p>
+      <p><a class="primary" href="#consulting-intake">Talk through your goals <span aria-hidden="true">→</span></a></p>
+      <p class="intro-note">Based in North Carolina. Working with U.S. shipping teams.</p>
+    </section>
+    <div class="columns">
+      <section id="services" class="services" aria-labelledby="services-title">
+        <p class="eyebrow">WHERE WE CAN HELP</p>
+        <h2 id="services-title">Make better freight decisions.</h2>
+        <ul class="services-list">
+          <li><span aria-hidden="true">01</span><div><h3>Freight spend and lane reviews</h3><p>See where costs are coming from across modes, lanes, and accessorials. Get a short list of what to tackle first.</p></div></li>
+          <li><span aria-hidden="true">02</span><div><h3>Carrier strategy and bid support</h3><p>Compare options on service, coverage, and total cost, then build a scorecard your team can actually use.</p></div></li>
+          <li><span aria-hidden="true">03</span><div><h3>Ongoing logistics leadership</h3><p>Set up a regular operating review, clearer handoffs, and a practical plan for recurring problems.</p></div></li>
+        </ul>
+        <aside class="scope">
+          <h3>What happens after you reach out?</h3>
+          <p>We start with a discovery conversation, then propose a scope, deliverables, and fee. An inquiry isn’t an agreement or a shipment booking. Any freight brokerage is arranged under a separate agreement.</p>
+        </aside>
+      </section>
+      <div class="inquiry-column">
+      <section class="profile" aria-labelledby="jeremy-name">
+        <span class="avatar" aria-hidden="true">JT</span>
+        <div>
+          <p class="eyebrow">MEET YOUR CONSULTING LEAD</p>
+          <h2 id="jeremy-name">Jeremy Touchstone</h2>
+          <p>Jeremy leads logistics consulting at Blue Logistics. His work spans freight quoting, carrier sourcing, drayage, and shipper onboarding. He helps teams compare carrier options, identify what is driving costs, and set up handoffs that hold up under day-to-day pressure.</p>
+        </div>
+      </section>
+      <section id="consulting-intake" class="card" aria-labelledby="intake-title">
+        <p class="eyebrow">GET IN TOUCH</p>
+        <h2 id="intake-title">Request a consultation</h2>
+        <p id="intake-help">Tell Jeremy about your business and what you’d like to improve. Our consulting team will follow up by email. Fields marked * are required.</p>
+        <p class="help" id="delivery-help"><a href="mailto:jeremy@shipbluelogistics.com?subject=Logistics%20consulting%20inquiry">Prefer email? Contact the consulting team directly.</a></p><noscript><p>The online form requires JavaScript. Use the email link above instead.</p></noscript>
+        <form id="consulting-form" method="post" action="/api/consulting-intake" aria-describedby="intake-help">
+          <label>Your name * <input name="name" autocomplete="name" maxlength="100" required></label>
+          <label>Company * <input name="company" autocomplete="organization" maxlength="140" required></label>
+          <label>Work email * <input name="email" type="email" autocomplete="email" maxlength="200" required></label>
+          <div class="pair">
+            <label>What do you need help with? *
+              <select name="focus" required><option value="">Choose one</option><option value="freight-spend">Freight spend and lanes</option><option value="carrier-strategy">Carrier strategy and bids</option><option value="operations">Operations and handoffs</option><option value="leadership">Ongoing logistics leadership</option><option value="other">Not sure yet</option></select>
+            </label>
+            <label>When do you want to start?
+              <select name="timeline"><option value="">Not sure yet</option><option value="30-days">Within 30 days</option><option value="90-days">Within 90 days</option><option value="later">Later / exploring</option></select>
+            </label>
+          </div>
+          <label>What would you like to improve? * <textarea name="context" rows="4" minlength="15" maxlength="1200" required aria-describedby="context-help"></textarea></label>
+          <p class="help" id="context-help">A short description is enough. Don’t include payment details, passwords, or confidential shipment information.</p>
+          <div class="trap" aria-hidden="true"><label>Leave this field empty <input name="website" tabindex="-1" autocomplete="off"></label></div>
+          <p class="help">We’ll use this information to respond to your inquiry.</p>
+          <div id="consulting-challenge"></div>
+          <button class="primary" type="submit" id="consulting-submit" disabled>Send consulting inquiry <span aria-hidden="true">→</span></button>
+          <p id="consulting-result" role="status" aria-live="polite" aria-atomic="true" tabindex="-1"></p>
+        </form>
+      </section>
+      </div>
+    </div>
+  </main>
+  <footer class="footer"><div class="shell"><span>Blue Logistics LLC · Fuquay-Varina, North Carolina</span><a href="/">Home</a><a href="/contact.html">Freight quote or contact</a></div></footer>
+</body>
+</html>
