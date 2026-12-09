@@ -3,8 +3,8 @@ const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelecto
 const fire=(event,detail={})=>{window.dataLayer=window.dataLayer||[];window.dataLayer.push({event,...detail,page_path:location.pathname});try{const h=JSON.parse(localStorage.getItem('blue_conversion_events')||'[]');h.push({event,...detail,ts:new Date().toISOString(),page_path:location.pathname});localStorage.setItem('blue_conversion_events',JSON.stringify(h.slice(-120)))}catch{}};
 if(!document.body.classList.contains('home-v2'))return;
 
-const PHONE_DISPLAY='(919) 586-2286';
-const PHONE_TEL='tel:+19195862286';
+const PHONE_DISPLAY='(984) 600-2174';
+const PHONE_TEL='tel:+19846002174';
 
 // Keep the homepage sections defined in index.html; avoid injecting duplicate CTA, urgent and banner sections.
 
