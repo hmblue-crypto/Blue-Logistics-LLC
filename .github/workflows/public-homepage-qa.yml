@@ -3,6 +3,9 @@ on:
   pull_request:
     paths:
       - 'index.html'
+      - 'about.html'
+      - 'hunter-blue-executive.webp'
+      - 'matt-handschu-executive.webp'
       - 'contact.html'
       - 'site.js'
       - 'quote-enhance.js'
